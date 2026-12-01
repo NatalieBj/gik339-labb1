@@ -1,4 +1,8 @@
 //Uppgift 2
+
+//console.log(worst); // ger felmeddelande
+//console.log(best); // ger felmeddelande
+//console.log(category); // ger felmeddelande
 {
   var worst = "rat";
   let best = "dog";
@@ -10,17 +14,22 @@
 }
 
 console.log(worst);
+//console.log(best); // ger felmeddelande
+//console.log(category); // ger felmeddelande
+
 /* Reflektion uppgift 2: 
- 1. var kan användas utanför och innuti blocket
-    medans let och const bara fungerar inom blocket.
+ 1. var är funktionsscope, variabeln är därför tillgänglig inom funktionen där den deklareras.
+    Om den deklareras utanför funktionen så kan den nås globalt (global scope).
+    Den kan därför nås både innuti och utanför blocket.
+    let och const är blockscope, det vill säga att variablerna bara är tillgängliga innuti blocket där de deklareras.
+    De kan inte nås utanför blocket.
  2. Jag upptäckte hur dessa nyckelord skiljer sig gällande block
     när jag testade att placera console.log() före, i och efter blocket.
     När jag skulle testa att skriva ut let och const med console.log()
-    före och efter blocket fick jag felmeddelanden. 
+    före och efter blocket fick jag felmeddelanden.
     Att skriva ut alla variabler med console.log() innuti blocket
     fungerar då man kan komma åt alla där. Och den enda variabeln
     som nås efter blocket är var.
-
 */
 
 //Uppgift 3 och 4
@@ -33,10 +42,14 @@ const add = (num1, num2) => {
   console.log(num1 ? "truthy" : "falsy");
 
   if (
-    (num1 !== null || num1 !== undefined) &&
-    (num2 !== null || num2 !== undefined) &&
-    typeof num1 === "number" &&
-    typeof num2 === "number"
+    num1 !== null &&
+    num1 !== undefined &&
+    num2 !== null &&
+    num2 !== undefined &&
+    typeof num1 === "number" && //kontrollerar att num1 och num2 har datatypen number
+    typeof num2 === "number" &&
+    !Number.isNaN(num1) && //kontrollerar att värdena inte är NaN
+    !Number.isNaN(num2)
   ) {
     return num1 + num2;
   }
@@ -62,9 +75,31 @@ console.log(sum);
       Skillnaden är att när Man skapar en variabel med nyckelordet const 
       så kan man inte ge variabeln (add) en ny funktion efter. 
       Detta kan man göra om jag hade använt let istället.
-  2. function add(num1, num2) {
-        return num1 + num2;
-      }
+  2.  
+  function add(num1, num2) {
+    console.log(num1 == 0);
+    console.log(num2 === "0");
+    console.log(num2 === 0);
+    console.log(num1 == NaN);
+
+    console.log(num1 ? "truthy" : "falsy");
+
+    if (
+      num1 !== null &&
+      num1 !== undefined &&
+      num2 !== null &&
+      num2 !== undefined &&
+      typeof num1 === "number" &&
+      typeof num2 === "number" &&
+      !Number.isNaN(num1) &&
+      !Number.isNaN(num2)
+    ) {
+     return num1 + num2;
+    }
+
+  };
+
+      
   3. När funktionen retunerar något, innebär att den skickar 
        tillbaka ett värde till där funktionen anropades.
        I denna uppgift är det summan av num1 och num2.
@@ -79,7 +114,9 @@ console.log(sum);
        Tre stycken === jämför både värden och datatyper, omvandalr inte.
   3. Jag använde !== null och !== undefined som kontrollerar
        att num1 och num2 inte är null. Samt att de inte saknar värde.
-       !== används som en strikt jämförelse (inte lika med).
+       !== används som en strikt jämförelse (inte lika med). Jag använder dessutom
+       && operatorn för att säkerställa att villkoren är sanna innan programmet går in i if-satsen.
+       Jag valde att inte använda || operatorn då if-satsen kan släppas igenom om bara ett av villkoren är sant.
        
 
   Reflektion uppgift 5:
@@ -94,8 +131,13 @@ console.log(sum);
      så är det två olika variabler, parametern i funktionen påverkar inte variabeln.
   3. Jag väljer att göra en genomgång av anrop 4:
      Testet är add(-5, num1) num1 får värdet -5 och num2 får 0 (då const num1 = 0).
-     Jämförelserna och villkorsoperatorn ger: false, false, true, false, operaton ger truthy.
-     If-satsen kontrollerar att num1 och num2 inte är null eller unddefined,
+     Jämförelserna ger detta resultat: 
+     num1 == 0 blir false, 
+     num 2 === "0" blir false, 
+     num2 === 0 blir true, 
+     num1 == NaN blir false, 
+     operaton ger truthy.
+     If-satsen kontrollerar att num1 och num2 inte är null och unddefined,
      samt att de båda är numreriska värden. Villkoren uppfylls och if-satsen släpps igenom.
      Funktionen retunerar summan num1 + num2 alltså -5 + 0 vilket blir -5.
      Test 1: restunerar undefined, sum = false (är inget nummer).

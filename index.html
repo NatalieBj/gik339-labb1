@@ -8,9 +8,16 @@
   <body>
     <script src="script.js"></script>
     <!-- Reflektion uppgift 1:
-     1. HTML-filen läses alltid uppifrån och ner, placeringen spelar därför roll, 
-        Webbläsaren behöver först då ha läst in all HTML så att JavaScript har tillgång till det.
-     2. Attributet defer gör att JS-filen och HTML-filen laddas samtidigt,
-       men körs inte förns HTML filen har lästs klart.-->
+     1. HTML filen läses alltid uppifrån och ner, placeringen av scripttaggen påverkar därför när javascript filen förts laddas ner,
+        och sen körs (gentemot HTML filen). När scripttaggen placeras i head utan attribut, exempelvis defer, så hämtas och körs javascript filen,
+        innan HTML filen är färdigläst (den pausas). Jag har valt att placera scripttaggen längst ner i body då HTML filen först avläses innan javascript filen hämtas och körs.
+        
+     2. Attributet defer gör att javascript-filen laddas ner samtidigt som HTML-filen avläses, med andra ord paralellt.
+        javascript filen körs när HTML filen är helt avläst. Läsningen av HTML filen pusas därför inte när javascript filen laddas ner.
+        Det finns även andra attribut som påverkar hur scripttaggens refererade källkod laddas hem, läses in och exkeveras.
+        Ett exempel är attributet async. Attributet gör att javascript filen laddas ner samtidigt/paralellt med HTML filen, och körs när nedladdningen är klar.
+        Detta kan påverka läsningen av HTML filen under exekveringen, då läsningen av HTML filen kan pausas.
+        Async och defer kan dessutom användas tillsammans. Async prioriteras dock över defer när de placeras i samma scripttagg.
+        JavaScript filen körs när den laddats ner, innan HTML filen har lästs färdigt. I dett exempel får då defer ingen effekt då den ignoreras.-->
   </body>
 </html>
